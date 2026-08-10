@@ -7,6 +7,7 @@
 			title: "SABER (Solar Based Delivery Car)",
 			description: "An autonomous, solar-powered delivery robot.",
 			tags: ["ESP32", "GPS", "IoT", "Robotics"],
+			video: "https://www.youtube.com/embed/Wvy7G7g_vXw?start=30&end=53",
 			details:
 				"Developed utilizing ESP32 microcontrollers and GPS tracking. SABER features an integrated solar charging system to extend operational uptime for autonomous delivery tasks.",
 		},

@@ -1,52 +1,39 @@
 <script>
-	import '../app.css';
-	import { onMount } from 'svelte';
-	
-	let cursorX = 0;
-	let cursorY = 0;
-
-	onMount(() => {
-		const updateCursor = (e) => {
-			cursorX = e.clientX;
-			cursorY = e.clientY;
-		};
-		window.addEventListener('mousemove', updateCursor);
-		return () => window.removeEventListener('mousemove', updateCursor);
-	});
+  import ThemeToggle from '$lib/components/ThemeToggle.svelte';
+  import '../app.css';
 </script>
 
-<div class="app-container">
-	<div 
-		class="cursor-glow"
-		style="transform: translate({cursorX}px, {cursorY}px);"
-	></div>
-	
-	<main>
-		<slot />
-	</main>
-</div>
+<nav class="navbar">
+  <a href="/" class="nav-brand">Joe<span class="accent">.</span></a>
+  <ThemeToggle />
+</nav>
+
+<slot />
 
 <style>
-	.app-container {
-		position: relative;
-		min-height: 100vh;
-	}
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: transparent;
+    border-bottom: none;
+    backdrop-filter: none;
+  }
 
-	.cursor-glow {
-		position: fixed;
-		top: -150px;
-		left: -150px;
-		width: 300px;
-		height: 300px;
-		background: radial-gradient(circle, rgba(157,0,255,0.15) 0%, rgba(0,0,0,0) 70%);
-		border-radius: 50%;
-		pointer-events: none;
-		z-index: 0;
-		transition: transform 0.1s ease-out;
-	}
+  .nav-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
 
-	main {
-		position: relative;
-		z-index: 1;
-	}
+  .accent {
+    color: var(--accent-blue);
+  }
 </style>
