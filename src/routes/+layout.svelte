@@ -1,20 +1,24 @@
 <script>
   import '../app.css';
-  import { onMount } from 'svelte';
+  import { onMount, setContext } from 'svelte';
+  import { writable } from 'svelte/store';
   import theme from '$lib/stores/theme.js';
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
   let canvas;
   let currentTheme = 'dark';
+  const hero3dActive = writable(false);
+  setContext('hero3dActive', hero3dActive);
 
-  theme.subscribe((val) => (currentTheme = val));
+  const unsubscribeTheme = theme.subscribe((val) => (currentTheme = val));
 
   onMount(() => {
     const ctx = canvas.getContext('2d');
     let W = canvas.width = window.innerWidth;
     let H = canvas.height = window.innerHeight;
     let frame = 0;
-    let animId;
+    let animId = null;
+    let isHero3dActive = false;
 
     const COLS   = 90;
     const ROWS   = 40;
@@ -40,6 +44,10 @@
     }
 
     function draw() {
+      if (isHero3dActive) {
+        animId = null;
+        return;
+      }
       animId = requestAnimationFrame(draw);
       frame += 0.012;
 
@@ -89,20 +97,41 @@
       }
     }
 
-    buildGrid();
-    draw();
+    function syncWaveState(active) {
+      isHero3dActive = active;
+      if (active) {
+        if (animId !== null) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
+      } else {
+        buildGrid();
+        if (animId === null) {
+          draw();
+        }
+      }
+    }
 
-    const onResize = () => buildGrid();
+    const unsubscribeHero3d = hero3dActive.subscribe(syncWaveState);
+
+    const onResize = () => {
+      if (!isHero3dActive) buildGrid();
+    };
     window.addEventListener('resize', onResize);
 
     return () => {
-      cancelAnimationFrame(animId);
+      unsubscribeHero3d();
+      unsubscribeTheme();
+      if (animId !== null) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
       window.removeEventListener('resize', onResize);
     };
   });
 </script>
 
-<canvas bind:this={canvas} class="wave-bg"></canvas>
+<canvas bind:this={canvas} class="wave-bg" class:wave-bg--hidden={$hero3dActive}></canvas>
 <div class="theme-toggle-fixed">
   <ThemeToggle />
 </div>
@@ -117,6 +146,10 @@
     z-index: 0;
     pointer-events: none;
     display: block;
+  }
+
+  .wave-bg--hidden {
+    display: none;
   }
 
   .theme-toggle-fixed {
