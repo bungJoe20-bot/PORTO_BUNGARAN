@@ -105,6 +105,12 @@
 					FEATURED PROJECT
 				</span>
 
+				{#if project.status}
+					<div class="status-badge">
+						<span class="status-text">{project.status}</span>
+					</div>
+				{/if}
+
 				<h3 class="title text-gradient">
 					{project.title}
 				</h3>
@@ -371,6 +377,52 @@
 		margin: 0.75rem 0;
 		font-weight: 700;
 		line-height: 1.2;
+	}
+
+	.status-badge {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		margin-top: 0.75rem;
+		padding: 0.4rem 0.95rem;
+		width: fit-content;
+		max-width: 100%;
+		align-self: flex-start;
+		border-radius: 999px;
+		overflow: hidden;
+		background: linear-gradient(
+			115deg,
+			#c9a227 0%,
+			#d4af37 18%,
+			#fff6d6 32%,
+			#d4af37 45%,
+			#d4af37 58%,
+			#fff6d6 72%,
+			#d4af37 86%,
+			#c9a227 100%
+		);
+		background-size: 250% 100%;
+		animation: shimmer 3.2s linear infinite;
+		box-shadow:
+			0 2px 10px rgba(212, 175, 55, 0.45),
+			inset 0 1px 0 rgba(255, 255, 255, 0.6);
+		border: 1px solid rgba(255, 223, 128, 0.6);
+	}
+
+	.status-text {
+		position: relative;
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: #3a2a00;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+		line-height: 1.4;
+	}
+
+	@keyframes shimmer {
+		0% { background-position: 0% 50%; }
+		100% { background-position: -250% 50%; }
 	}
 
 	.description {

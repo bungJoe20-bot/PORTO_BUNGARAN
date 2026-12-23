@@ -3,6 +3,44 @@
 	import TiltCard from "../components/TiltCard.svelte";
 	const projects = [
 		{
+	title: "YESC (Yogyakarta Emerging Scientist Competition) 2026",
+
+	description:
+		"Bronze Award — Essay & Business Plan Essay Competition.",
+
+	tags: [
+		"Essay Competition",
+		"Business Plan",
+		"Bronze Award"
+	],
+
+	details:
+		"Earned the Bronze Award at the Yogyakarta Emerging Scientist Competition (YESC) 2026, an Essay & Business Plan Essay Competition held offline on 12 December 2026 under the Chamber ES-A1, representing Institut Teknologi PLN.",
+
+	status: "BRONZE AWARD — YESC 2026",
+
+	media: [
+		{
+			type: "image",
+			src: "/projects/YESC/AWARDING.jpeg",
+			label: "Awarding Ceremony",
+			featured: true
+		},
+		{
+			type: "image",
+			src: "/projects/YESC/CERTIFICATE.jpg",
+			label: "Bronze Award Certificate"
+		}
+	],
+
+	links: [
+		{
+			label: "View on Instagram",
+			href: "https://www.instagram.com/p/Dg9A8xnm2Qu/?img_index=2"
+		}
+	]
+},
+		{
 	title: "WAVERA",
 	description:
 		"Dry-Powertrain Floating Wave Energy Converter designed to reduce subsea maintenance through surface-mounted power conversion.",
@@ -17,7 +55,7 @@
 	details:
 		"WAVERA is an ongoing engineering innovation project currently being developed for a competition. The concept places the main power-conversion system above the waterline while the wave-interaction mechanism operates at sea, aiming to improve accessibility and reduce subsea maintenance complexity.",
 
-	status: "ONGOING COMPETITION PROJECT",
+	status: "TOP 10 FINALIST — STARTUP COMPETITION",
 
 	media: [
 		{
@@ -40,48 +78,72 @@
 	]
 },
 	{
-	title: "Technical PV System Design Workshop Using HelioScope",
+	title: "YSPC (Youth Solar Policy Competition) 2026",
 
 	description:
-		"A technical workshop focused on photovoltaic system design and simulation using HelioScope.",
+		"Finalist — solar energy policy competition under the IndoSolar 2026 series.",
 
 	tags: [
-		"HelioScope",
-		"Solar PV",
-		"System Design",
-		"Technical Workshop",
+		"Solar Policy",
+		"Energy Policy",
+		"Competition",
 		"Renewable Energy"
 	],
 
 	details:
-		"Led the planning and execution of a technical PV system design workshop using HelioScope. Coordinated the organizing team and technical requirements throughout the event, while supporting the delivery of practical PV design and simulation activities.",
+		"Recognized as a Finalist of the Youth Solar Policy Competition (YSPC) 2026, held on 20 August 2026 at Fairmont Hotel, Jakarta, as part of the IndoSolar 2026 series — organized in collaboration with AESI, PwC, ISEW, Kementerian PPN/Bappenas, Kementerian ESDM, and GIZ.",
+
+	status: "FINALIST — YSPC 2026",
 
 	media: [
 		{
 			type: "image",
-			src: "/projects/HELIOSCOPE/PROJECT.jpeg",
-			label: "PV System Design Project",
+			src: "/projects/YSPC/YSPC1.jpeg",
+			label: "YSPC 2026 Session",
 			featured: true
 		},
 		{
 			type: "image",
-			src: "/projects/HELIOSCOPE/FOTO BERSAMA.jpeg",
-			label: "Workshop Documentation"
+			src: "/projects/YSPC/CERTIFICATE_FINALIST.jpg",
+			label: "Certificate of Finalist"
+		}
+	],
+
+	links: [
+		{
+			label: "View Full Project",
+			href: "https://cerdasyspc2026.netlify.app/"
+		}
+	]
+},
+		{
+	title: "Speaker — PLC Training Bootcamp",
+
+	description:
+		"Delivered hands-on PLC training covering CX-Programmer, HMI, and Factory IO simulation.",
+
+	tags: [
+		"PLC",
+		"CX-Programmer",
+		"HMI",
+		"Factory IO",
+		"Automation"
+	],
+
+	details:
+		"Served as a speaker/trainer for a PLC training bootcamp, teaching industrial-scale programming using CX-Programmer (PLC), HMI design, and Factory IO simulation. Covered Water Level Control (WLC) programming and conveyor system programming with integrated PLC, HMI, and Factory IO simulation.",
+
+	media: [
+		{
+			type: "image",
+			src: "/projects/SPEAKER/BOOTCAMP.jpeg",
+			label: "WLC Programming Simulation",
+			featured: true
 		},
 		{
 			type: "image",
-			src: "/projects/HELIOSCOPE/FOTOKU.jpeg",
-			label: "Workshop Organizer"
-		},
-		{
-			type: "image",
-			src: "/projects/HELIOSCOPE/CERTIFICATE_CHIEF ORGANIZER.jpeg",
-			label: "Chief Organizer Certificate"
-		},
-		{
-			type: "image",
-			src: "/projects/HELIOSCOPE/CERTIFICATE.jpeg",
-			label: "Workshop Certificate"
+			src: "/projects/SPEAKER/BOOTCAMPZ.jpeg",
+			label: "Conveyor System Simulation"
 		}
 	]
 },
@@ -111,28 +173,6 @@
 		}
 	]
 },
-		{
-			title: "SCADA & Renewable Integration",
-			description:
-				"Technical analysis at Cirata Floating Solar Power Plant.",
-			tags: ["SCADA", "Analysis", "Renewable Energy"],
-			details:
-				"Conducted in-depth research and technical analysis on SCADA systems and integrated control strategies to optimize energy output and monitoring at the Cirata Floating Solar Power Plant.",
-		},
-		{
-			title: "Intelligent Feedback Control",
-			description: "Comparing LFC and ANFIS methods at PLTGU Cilegon.",
-			tags: ["Control Systems", "LFC", "ANFIS", "MATLAB"],
-			details:
-				"Performed a comprehensive technical analysis of Closed Loop Feedback Control systems. Compared Load Frequency Control (LFC) against Adaptive Neuro-Fuzzy Inference Systems (ANFIS) for enhanced stability.",
-		},
-		{
-			title: "Industrial Automation",
-			description: "PLC-based automated chicken coop feeding system.",
-			tags: ["PLC", "Automation", "Sensors", "Hardware Logic"],
-			details:
-				"Design and logic implementation for a PLC-based automated chicken coop feeding system utilizing proximity sensors.",
-		},
 	];
 </script>
 
